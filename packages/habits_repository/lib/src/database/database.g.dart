@@ -1196,7 +1196,7 @@ class $$HabitsTableTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$HabitsTableTable, HabitRow>(table),
                   $$HabitsTableTableReferences(db, table, e),
                 ),
               )
@@ -1209,10 +1209,11 @@ class $$HabitsTableTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (entriesTableRefs)
-                    await $_getPrefetchedData<
+                    await $_getPrefetchedDataByColumns<
                       HabitRow,
                       $HabitsTableTable,
-                      EntryRow
+                      EntryRow,
+                      $EntriesTableTable
                     >(
                       currentTable: table,
                       referencedTable: $$HabitsTableTableReferences
@@ -1223,8 +1224,8 @@ class $$HabitsTableTableTableManager
                             table,
                             p0,
                           ).entriesTableRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.habitId == item.id),
+                      currentColumn: 'id',
+                      referencedColumn: 'habit_id',
                       typedResults: items,
                     ),
                 ];
@@ -1484,7 +1485,7 @@ class $$EntriesTableTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$EntriesTableTable, EntryRow>(table),
                   $$EntriesTableTableReferences(db, table, e),
                 ),
               )

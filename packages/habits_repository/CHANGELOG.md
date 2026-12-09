@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0+6
+
+- Raise `drift` to `^2.35.4` and `drift_dev` to `^2.35.3`, and regenerate `database.g.dart`. Flutter 3.50's newer analyzer forced `drift_dev` up to 2.35, whose generated code calls runtime APIs that only exist from `drift` 2.35 — so regenerating against the old 2.34 runtime no longer compiled. The previous `drift_dev: ^2.33.0` pin existed to dodge an analyzer conflict that no longer applies. No behavior change.
+
 ## 0.1.0+5
 
 - `updateHabit` and `archiveHabit` now throw if the given habit's id doesn't match any existing row, instead of silently succeeding with nothing changed. Previously an update/archive against a stale or nonexistent id (e.g. a habit deleted elsewhere while its detail page was still open) would resolve normally even though it wrote nothing — callers watching for a save/archive failure had no way to detect it.

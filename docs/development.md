@@ -69,9 +69,9 @@ database class, regenerate `database.g.dart`:
 dart run build_runner build --delete-conflicting-outputs
 ```
 
-Run that inside `packages/habits_repository`. `drift_dev` is intentionally
-pinned to `^2.33.0` — a newer version conflicts with the analyzer the rest of
-the workspace resolves.
+Run that inside `packages/habits_repository`. Keep `drift` and `drift_dev` on
+the same minor version: the generated code calls into the `drift` runtime, so
+a newer generator than runtime produces code that doesn't compile.
 
 ### Localizations
 
