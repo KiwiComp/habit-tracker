@@ -1,6 +1,6 @@
 name: habits_repository
 description: Local persistence for habits and their completion history.
-version: 0.1.0+5
+version: 0.1.0+6
 publish_to: none
 
 environment:
@@ -10,7 +10,7 @@ environment:
 resolution: workspace
 
 dependencies:
-  drift: ^2.34.3
+  drift: ^2.35.4
   drift_flutter: ^0.3.1
   flutter:
     sdk: flutter
@@ -20,7 +20,7 @@ dependencies:
 dev_dependencies:
   async: ^2.13.1
   build_runner: ^2.15.1
-  drift_dev: ^2.33.0
+  drift_dev: ^2.35.3
   flutter_test:
     sdk: flutter
   mocktail: ^1.0.5
