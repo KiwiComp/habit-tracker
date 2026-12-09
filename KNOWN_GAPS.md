@@ -26,6 +26,7 @@ still matters it follows as a dated note. Finished entries move to the
 - [`_CounterCubit` test fixture suppresses a bloc_lint rule](#_countercubit-test-fixture-suppresses-a-bloc_lint-rule) — suppressed rather than fixed, with the cost of each real fix.
 - [`ShellScaffold` depends on `StartBloc` for the FAB's start date](#shellscaffold-depends-on-startbloc-for-the-fabs-start-date) — routing code carrying a feature bloc; a `SelectedDayCubit` was deferred.
 - [Android still applies the Kotlin Gradle Plugin](#android-still-applies-the-kotlin-gradle-plugin) — works on Flutter 3.50 with a warning; a future Flutter will fail the build.
+- [The app and `app_ui` still import `package:flutter/material.dart`](#the-app-and-app_ui-still-import-packagefluttermaterialdart) — deprecated in Flutter 3.50; the warning is silenced, which also hides every other deprecation.
 
 ### App icons
 
@@ -309,6 +310,25 @@ raised (Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20), and the migration to
 Built-in Kotlin is a separate change to the Android build files. Follow
 Flutter's "Migrate to Built-in Kotlin" guide for app developers before the
 next Flutter upgrade, since that upgrade may turn the warning into an error.
+
+### The app and `app_ui` still import `package:flutter/material.dart`
+
+_Noted 2026-12-09._
+
+Flutter 3.50 deprecates `package:flutter/material.dart` in favor of the
+standalone `package:material_ui`. 67 files in the app and `packages/app_ui`
+import it, and `flutter analyze` fails CI on the resulting infos. To keep the
+Flutter 3.50 upgrade separate, both `analysis_options.yaml` files set
+`deprecated_member_use: ignore`.
+
+That setting hides every deprecation in those two packages, not just this
+one, so nothing new is flagged until it's removed. `error_tracking` and
+`habits_repository` don't import Material and are unaffected.
+
+The migration isn't a find-and-replace: `material_ui` has its own copies of
+the Material classes rather than re-exporting Flutter's, so check that
+localization delegates (`flutter_localizations`, `gen-l10n`) and `go_router`'s
+pages still line up with it. Then remove both `errors:` entries.
 
 ## Archive — resolved
 

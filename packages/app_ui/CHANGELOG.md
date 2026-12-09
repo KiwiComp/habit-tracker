@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0+7
+
+- Silence `deprecated_member_use` in `analysis_options.yaml` for now. Flutter 3.50 deprecates `package:flutter/material.dart` in favor of `package:material_ui`, and every widget here imports it, so `flutter analyze` failed on the resulting infos. Temporary until the package moves to `material_ui`; tracked in the root `KNOWN_GAPS.md`. No code change.
+
 ## 0.1.0+6
 
 - Add `TaskAndHabitListEmptyView`, a shared empty-state view (`title`/`text`) shown by `HabitsListPage`/`TasksListPage` when their list has no items.
