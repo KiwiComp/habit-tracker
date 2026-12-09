@@ -25,6 +25,7 @@ still matters it follows as a dated note. Finished entries move to the
 - [Entries logged for a future day before the tap-block landed still count](#entries-logged-for-a-future-day-before-the-tap-block-landed-still-count) — no migration or backfill was written.
 - [`_CounterCubit` test fixture suppresses a bloc_lint rule](#_countercubit-test-fixture-suppresses-a-bloc_lint-rule) — suppressed rather than fixed, with the cost of each real fix.
 - [`ShellScaffold` depends on `StartBloc` for the FAB's start date](#shellscaffold-depends-on-startbloc-for-the-fabs-start-date) — routing code carrying a feature bloc; a `SelectedDayCubit` was deferred.
+- [Android still applies the Kotlin Gradle Plugin](#android-still-applies-the-kotlin-gradle-plugin) — works on Flutter 3.50 with a warning; a future Flutter will fail the build.
 
 ### App icons
 
@@ -292,6 +293,22 @@ exact emission sequences the existing `blocTest` assertions expect.
 
 Revisit when next touching `start_bloc_test.dart` anyway, or before a third
 consumer needs `selectedDate` and this shape gets copied again.
+
+### Android still applies the Kotlin Gradle Plugin
+
+_Noted 2026-12-09._
+
+`android/app/build.gradle.kts` applies `kotlin-android`, and
+`android/gradle.properties` sets `android.builtInKotlin=false` to keep that
+working on Android Gradle Plugin 9. On Flutter 3.50 every Android build
+prints a warning that this "will cause build failures in future versions of
+Flutter".
+
+Deferred because the move to Flutter 3.50 only needed the minimum versions
+raised (Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20), and the migration to
+Built-in Kotlin is a separate change to the Android build files. Follow
+Flutter's "Migrate to Built-in Kotlin" guide for app developers before the
+next Flutter upgrade, since that upgrade may turn the warning into an error.
 
 ## Archive — resolved
 
